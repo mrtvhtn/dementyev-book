@@ -100,3 +100,29 @@ var DICT = [
 
 var TAB=1, PIDX=0, SEL_PH=null, SPK=false, REC=false;
 var MSGS = [
+{ role: "poet", text: "Добрый вечер! Я Андрей Дементьев. Рад нашей встрече в этом тёплом Салоне в канун Нового года. Спрашивайте о чём угодно — о стихах, о памяти сердца, о том, как беречь свет души в новом году." }
+];
+function stopVoice(){if("speechSynthesis" in window)window.speechSynthesis.cancel();SPK=false;}
+function speak(txt){
+if(!("speechSynthesis" in window))return;
+stopVoice();
+var clean=txt.replace(/«|»|"/g,"").replace(/.../g," — ").replace(/\n+/g,", ");
+var u=new SpeechSynthesisUtterance(clean);
+u.lang="ru-RU";u.rate=0.88;u.pitch=0.92;
+var vs=window.speechSynthesis.getVoices();
+var v=vs.find(function(x){return x.lang.indexOf("ru")===0 && /pavel|yuri|maxim|dmitry|male|муж/i.test(x.name);}) || vs.find(function(x){return x.lang.indexOf("ru")===0;});
+if(v)u.voice=v;
+u.onend=function(){SPK=false;render();};
+u.onerror=function(){SPK=false;render();};
+SPK=true;render();
+window.speechSynthesis.speak(u);
+}
+function makeReply(q){
+var s=q.toLowerCase();
+if(/привет|здравств|добр/.test(s)) return "Здравствуйте, дорогая! От всей души поздравляю вас с наступающим Новым годом. Пусть в вашем доме всегда будет тепло, светло и спокойно на душе.";
+if(/жале|обид|прошл|груст/.test(s)) return "Никогда ни о чём не жалейте вдогонку! Как записку из прошлого, грусть свою скомкав, порвите с ней нить. Главное — чтобы озеро вашей души оставалось чистым и светлым.";
+if(/любов|семь|мама|дети/.test(s)) return "Всё на свете начинается с любви — и глаза цветов, и глаза ребёнка, и тепло материнского сердца. Пока мы любим и бережём близких, весна всегда живёт внутри нас.";
+if(/учител|памят|след/.test(s)) return "Добро, вложенное в людей, никогда не исчезает. Оно оставляет тот самый любимый след, который светит сквозь годы и расстояния.";
+if(/нов|год|пожел|наказ/.test(s)) return "В новый год нужно входить налегке — оставив все тревоги позади. Желаю вам здоровья, ясного неба над головой, вдохновения и чтобы надежды, как птицы, парили в душе!";
+return "Вы задали очень глубокий вопрос. В жизни бывает всякое, но я всегда верил в одно: не жалейте своей доброты и участья, берегите свет в сердце — и мир обязательно ответит вам тем же. Всё начинается с любви!";
+}
