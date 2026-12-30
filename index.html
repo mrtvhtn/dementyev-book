@@ -133,3 +133,47 @@ function render(){
   mn.appendChild(dd);
 
   var tb=E("div","tabs");
+var t1=E("button","tab"+(TAB==="POEMS"?" act":""),"Избранные стихи");t1.onclick=function(){stopSpeech();TAB="POEMS";render();};
+var t2=E("button","tab"+(TAB==="CHAT"?" act":""),"Беседа с поэтом");t2.onclick=function(){stopSpeech();TAB="CHAT";render();};
+tb.appendChild(t1);tb.appendChild(t2);mn.appendChild(tb);
+if(TAB==="POEMS"){
+POEMS.forEach(function(p,idx){
+var pid="p_"+idx;
+var pc=E("div","poem-card");
+var ph=E("div","poem-head");
+ph.appendChild(E("h2","poem-title",p.title));
+var vb=E("button","btn-voice"+(SPEAKING_ID===pid?" speaking":""),SPEAKING_ID===pid?"⏹ Остановить":"🔊 Слушать стих");
+vb.onclick=function(){speakText(p.title+". "+p.text,pid);};
+ph.appendChild(vb);
+pc.appendChild(ph);
+var pb=E("div","poem-body",p.text);pb.style.fontSize=FS+"px";
+pc.appendChild(pb);mn.appendChild(pc);
+});
+}else{
+var cb=E("div","chat-box");
+cb.appendChild(E("div","eyebrow","Нажмите на вопрос — поэт ответит вслух"));
+var ql=E("div","q-list");
+DIALOGUE.forEach(function(d,i){
+var qb=E("button","q-btn"+(QIDX===i?" act":""),d.q);
+qb.onclick=function(){
+QIDX=i;
+speakText(d.reply+" "+d.quote,"q_"+i);
+};
+ql.appendChild(qb);
+});
+cb.appendChild(ql);
+var cur=DIALOGUE[QIDX],qid="q_"+QIDX,aa=E("div","answer-area");
+var topA=E("div","poem-head");
+topA.appendChild(E("div","poet-name","Андрей Дементьев говорит:"));
+var vb2=E("button","btn-voice"+(SPEAKING_ID===qid?" speaking":""),SPEAKING_ID===qid?"⏹ Остановить":"🔊 Послушать ответ");
+vb2.onclick=function(){speakText(cur.reply+" "+cur.quote,qid);};
+topA.appendChild(vb2);
+aa.appendChild(topA);
+var rp=E("p","poet-reply",cur.reply);rp.style.fontSize=FS+"px";aa.appendChild(rp);
+aa.appendChild(E("div","poet-quote",cur.quote));
+cb.appendChild(aa);mn.appendChild(cb);
+}
+app.appendChild(mn);
+app.appendChild(E("footer","","Сделано с любовью для мамы • 2027"));
+}
+render();
