@@ -10,9 +10,12 @@ body.night{background:#12151f;color:#e8e3d5}
 header{padding:20px 6vw;border-bottom:1px solid rgba(166,133,73,.25);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
 .brand{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#8c6d38}
 body.night .brand{color:#d4b375}
-.controls{display:flex;gap:10px;align-items:center}
-.btn-sm{background:transparent;border:1px solid rgba(166,133,73,.4);color:inherit;padding:6px 12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;border-radius:2px}
-.btn-sm:hover{border-color:#8c6d38}
+.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn-sm{background:transparent;border:1px solid rgba(166,133,73,.45);color:inherit;padding:6px 12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;border-radius:2px}
+.btn-sm:hover{border-color:#8c6d38;background:rgba(166,133,73,.08)}
+.btn-voice{display:inline-flex;align-items:center;gap:6px;background:rgba(166,133,73,.1);border:1px solid rgba(166,133,73,.5);color:#6e5324;padding:7px 14px;font-family:inherit;font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-radius:2px;margin-bottom:14px}
+body.night .btn-voice{color:#e5c687;background:rgba(212,179,117,.12)}
+.btn-voice.speaking{background:#8c6d38;color:#fff}
 main{max-width:740px;margin:0 auto;padding:44px 6vw 90px}
 .dedication{text-align:center;padding:34px 24px;margin-bottom:48px;border-top:1px solid rgba(166,133,73,.3);border-bottom:1px solid rgba(166,133,73,.3)}
 .eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#8c6d38;margin-bottom:12px}
@@ -25,7 +28,8 @@ body.night .sub{color:#b5ae9e}
 .tab.act{color:#231f1a;border-bottom-color:#8c6d38;font-weight:bold}
 body.night .tab.act{color:#f5efe0;border-bottom-color:#d4b375}
 .poem-card{margin-bottom:46px;padding-bottom:36px;border-bottom:1px solid rgba(166,133,73,.18)}
-.poem-title{font-size:21px;font-weight:400;color:#8c6d38;margin:0 0 18px}
+.poem-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.poem-title{font-size:21px;font-weight:400;color:#8c6d38;margin:0}
 body.night .poem-title{color:#d4b375}
 .poem-body{white-space:pre-line;font-size:18px;line-height:1.78}
 .chat-box{background:rgba(166,133,73,.06);border:1px solid rgba(166,133,73,.25);padding:26px;border-radius:4px}
@@ -68,28 +72,54 @@ var DIALOGUE = [
   {
     q: "Андрей Дмитриевич, как не ожесточиться, если на доброту люди иногда отвечают равнодушием или усмешкой?",
     reply: "Самое главное в жизни — беречь чистоту собственного сердца. Чужая усмешка остаётся на совести того, кто её произнёс, а ваша доброта остаётся вашим светом. Не жалейте ни об одном тёплом слове, подаренном миру.",
-    quote: "«Не жалейте своей доброты и участья,\nЕсли даже за всё вам — усмешка в ответ...\nЛишь бы озеро вашей души не мутилось,\nДа надежды, как птицы, парили в душе»."
+    quote: "Не жалейте своей доброты и участья,\nЕсли даже за всё вам — усмешка в ответ...\nЛишь бы озеро вашей души не мутилось,\nДа надежды, как птицы, парили в душе."
   },
   {
     q: "Что помогает человеку в любом возрасте чувствовать, что жизнь продолжается и впереди ещё много света?",
     reply: "Умение удивляться, любить и не оглядываться назад с сожалением. Пока в сердце жива благодарность за каждый прожитый день и способность слышать красоту вокруг — человек молод душой.",
-    quote: "«Весна шепнёт тебе: „Живи...“\nИ ты от шёпота качнёшься.\nИ выпрямишься.\nИ начнёшься.\nВсё начинается с любви!»"
+    quote: "Весна шепнёт тебе: Живи...\nИ ты от шёпота качнёшься.\nИ выпрямишься.\nИ начнёшься.\nВсё начинается с любви!"
   },
   {
     q: "Какой главный новогодний наказ вы бы оставили маме и близким людям?",
     reply: "Отпустить всё, что тревожило в уходящем году, словно старую записку, и войти в новый год с лёгким, светлым сердцем — веря в любовь, в детей и в тихое счастье каждого утра.",
-    quote: "«Как записку из прошлого, грусть свою скомкав,\nС этим прошлым порвите непрочную нить.\nНикогда, никогда ни о чём не жалейте...»"
+    quote: "Как записку из прошлого, грусть свою скомкав,\nС этим прошлым порвите непрочную нить.\nНикогда, никогда ни о чём не жалейте..."
   }
 ];
 
-var TAB="POEMS",QIDX=0,NIGHT=false,FS=18;
+var TAB="POEMS",QIDX=0,NIGHT=false,FS=18,SPEAKING_ID="";
+function stopSpeech(){
+  if("speechSynthesis" in window){window.speechSynthesis.cancel();}
+  SPEAKING_ID="";
+}
+function speakText(txt,id){
+  if(!("speechSynthesis" in window)){alert("Озвучка не поддерживается этим браузером.");return;}
+  if(SPEAKING_ID===id){stopSpeech();render();return;}
+  stopSpeech();
+  var u=new SpeechSynthesisUtterance(txt);
+  u.lang="ru-RU";
+  u.rate=0.92;
+  u.pitch=0.9;
+  var voices=window.speechSynthesis.getVoices();
+  var maleRu=voices.find(function(v){return v.lang.indexOf("ru")===0 && /pavel|yuri|maxim|dmitry|male|муж/i.test(v.name);}) || voices.find(function(v){return v.lang.indexOf("ru")===0;});
+  if(maleRu)u.voice=maleRu;
+  u.onend=function(){SPEAKING_ID="";render();};
+  u.onerror=function(){SPEAKING_ID="";render();};
+  SPEAKING_ID=id;
+  render();
+  window.speechSynthesis.speak(u);
+}
+if("speechSynthesis" in window){window.speechSynthesis.onvoiceschanged=function(){};}
+
 function E(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.textContent=h;return e;}
 function render(){
   document.body.className=NIGHT?"night":"";
   var app=document.getElementById("app");app.textContent="";
   var hd=E("header");
-  hd.appendChild(E("div","brand","Подарочное издание • Салон Света"));
+  hd.appendChild(E("div","brand","Подарочное издание • Голос поэта"));
   var ct=E("div","controls");
+  if(SPEAKING_ID){
+    var stp=E("button","btn-sm","⏹ Остановить");stp.onclick=function(){stopSpeech();render();};ct.appendChild(stp);
+  }
   var b1=E("button","btn-sm","A−");b1.onclick=function(){if(FS>15){FS-=2;render();}};
   var b2=E("button","btn-sm","A+");b2.onclick=function(){if(FS<24){FS+=2;render();}};
   var b3=E("button","btn-sm",NIGHT?"Светлый фон":"Ночной режим");b3.onclick=function(){NIGHT=!NIGHT;render();};
@@ -99,40 +129,7 @@ function render(){
   var dd=E("div","dedication");
   dd.appendChild(E("div","eyebrow","С любовью и нежностью — в Новый год"));
   dd.appendChild(E("h1","","Андрей Дементьев"));
-  dd.appendChild(E("p","sub","«Лишь бы озеро вашей души не мутилось, да надежды, как птицы, парили в душе...»\nИзбранные стихотворения и тихая беседа с поэтом — в подарок дорогой маме."));
+  dd.appendChild(E("p","sub","«Лишь бы озеро вашей души не мутилось, да надежды, как птицы, парили в душе...»\nИзбранные стихотворения и живой разговор с поэтом — в подарок дорогой маме."));
   mn.appendChild(dd);
 
   var tb=E("div","tabs");
-  var t1=E("button","tab"+(TAB==="POEMS"?" act":""),"Избранные стихи");t1.onclick=function(){TAB="POEMS";render();};
-  var t2=E("button","tab"+(TAB==="CHAT"?" act":""),"Беседа с поэтом");t2.onclick=function(){TAB="CHAT";render();};
-  tb.appendChild(t1);tb.appendChild(t2);mn.appendChild(tb);
-
-  if(TAB==="POEMS"){
-    POEMS.forEach(function(p){
-      var pc=E("div","poem-card");
-      pc.appendChild(E("h2","poem-title",p.title));
-      var pb=E("div","poem-body",p.text);pb.style.fontSize=FS+"px";
-      pc.appendChild(pb);mn.appendChild(pc);
-    });
-  }else{
-    var cb=E("div","chat-box");
-    cb.appendChild(E("div","eyebrow","Выберите вопрос, чтобы услышать ответ поэта"));
-    var ql=E("div","q-list");
-    DIALOGUE.forEach(function(d,i){
-      var qb=E("button","q-btn"+(QIDX===i?" act":""),d.q);
-      qb.onclick=function(){QIDX=i;render();};ql.appendChild(qb);
-    });
-    cb.appendChild(ql);
-    var cur=DIALOGUE[QIDX],aa=E("div","answer-area");
-    aa.appendChild(E("div","poet-name","Андрей Дементьев"));
-    var rp=E("p","poet-reply",cur.reply);rp.style.fontSize=FS+"px";aa.appendChild(rp);
-    aa.appendChild(E("div","poet-quote",cur.quote));
-    cb.appendChild(aa);mn.appendChild(cb);
-  }
-  app.appendChild(mn);
-  app.appendChild(E("footer","","Сделано с любовью для мамы • 2027"));
-}
-render();
-</script>
-</body>
-</html>
