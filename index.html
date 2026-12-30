@@ -126,3 +126,29 @@ if(/учител|памят|след/.test(s)) return "Добро, вложен�
 if(/нов|год|пожел|наказ/.test(s)) return "В новый год нужно входить налегке — оставив все тревоги позади. Желаю вам здоровья, ясного неба над головой, вдохновения и чтобы надежды, как птицы, парили в душе!";
 return "Вы задали очень глубокий вопрос. В жизни бывает всякое, но я всегда верил в одно: не жалейте своей доброты и участья, берегите свет в сердце — и мир обязательно ответит вам тем же. Всё начинается с любви!";
 }
+function sendMsg(text){
+var t=(text||"").trim();if(!t)return;
+MSGS.push({role:"user",text:t});
+var ans=makeReply(t);
+MSGS.push({role:"poet",text:ans});
+render();
+speak(ans);
+}
+function startMic(){
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){alert("Голосовой ввод доступен в браузере Chrome. Вы также можете написать вопрос текстом.");return;}
+stopVoice();
+var rec=new SR();rec.lang="ru-RU";REC=true;render();
+rec.onresult=function(e){REC=false;var tr=e.results[0][0].transcript;sendMsg(tr);};
+rec.onerror=function(){REC=false;render();};
+rec.onend=function(){REC=false;render();};
+rec.start();
+}
+function E(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.textContent=h;return e;}
+function render(){
+var app=document.getElementById("app");app.textContent="";
+var tb=E("div","topbar");
+var bk=E("button","pill-sm","✨ К началу книги");bk.onclick=function(){stopVoice();TAB=1;PIDX=0;SEL_PH=null;render();};
+tb.appendChild(bk);
+tb.appendChild(E("span","","Подарочное издание • Живое чтение"));
+app.appendChild(tb);
