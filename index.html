@@ -2,182 +2,101 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Андрей Дементьев — Подарочная книга стихов и бесед</title>
+<title>Андрей Дементьев • Салон Света</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#fcf9f2;color:#231f1a;font-family:Georgia,"Times New Roman",serif;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
-body.night{background:#12151f;color:#e8e3d5}
-header{padding:20px 6vw;border-bottom:1px solid rgba(166,133,73,.25);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.brand{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#8c6d38}
-body.night .brand{color:#d4b375}
-.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.btn-sm{background:transparent;border:1px solid rgba(166,133,73,.45);color:inherit;padding:6px 12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;border-radius:2px}
-.btn-sm:hover{border-color:#8c6d38;background:rgba(166,133,73,.08)}
-.btn-voice{display:inline-flex;align-items:center;gap:6px;background:rgba(166,133,73,.1);border:1px solid rgba(166,133,73,.5);color:#6e5324;padding:7px 14px;font-family:inherit;font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-radius:2px;margin-bottom:14px}
-body.night .btn-voice{color:#e5c687;background:rgba(212,179,117,.12)}
-.btn-voice.speaking{background:#8c6d38;color:#fff}
-main{max-width:740px;margin:0 auto;padding:44px 6vw 90px}
-.dedication{text-align:center;padding:34px 24px;margin-bottom:48px;border-top:1px solid rgba(166,133,73,.3);border-bottom:1px solid rgba(166,133,73,.3)}
-.eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#8c6d38;margin-bottom:12px}
-body.night .eyebrow{color:#d4b375}
-h1{font-weight:400;font-size:32px;line-height:1.25;margin:0 0 14px}
-.sub{font-style:italic;font-size:17px;line-height:1.65;color:#5c5346;margin:0}
-body.night .sub{color:#b5ae9e}
-.tabs{display:flex;justify-content:center;gap:18px;margin-bottom:40px;flex-wrap:wrap}
-.tab{background:none;border:none;border-bottom:1.5px solid transparent;padding:8px 4px;font-family:inherit;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#7d7365;cursor:pointer}
-.tab.act{color:#231f1a;border-bottom-color:#8c6d38;font-weight:bold}
-body.night .tab.act{color:#f5efe0;border-bottom-color:#d4b375}
-.poem-card{margin-bottom:46px;padding-bottom:36px;border-bottom:1px solid rgba(166,133,73,.18)}
-.poem-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:14px}
-.poem-title{font-size:21px;font-weight:400;color:#8c6d38;margin:0}
-body.night .poem-title{color:#d4b375}
-.poem-body{white-space:pre-line;font-size:18px;line-height:1.78}
-.chat-box{background:rgba(166,133,73,.06);border:1px solid rgba(166,133,73,.25);padding:26px;border-radius:4px}
-.q-list{display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
-.q-btn{text-align:left;background:#fff;border:1px solid rgba(166,133,73,.3);padding:13px 16px;font-family:inherit;font-size:15.5px;color:#231f1a;cursor:pointer;line-height:1.45;transition:.2s}
-body.night .q-btn{background:#1a1f2e;color:#e8e3d5}
-.q-btn:hover,.q-btn.act{border-color:#8c6d38;background:rgba(166,133,73,.12)}
-.answer-area{padding-top:18px;border-top:1px solid rgba(166,133,73,.25)}
-.poet-name{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:#8c6d38;margin-bottom:10px}
-body.night .poet-name{color:#d4b375}
-.poet-reply{font-size:17.5px;line-height:1.75;margin:0 0 14px}
-.poet-quote{font-style:italic;padding-left:16px;border-left:2px solid #8c6d38;color:#5c5346;font-size:16.5px;line-height:1.65;white-space:pre-line}
-body.night .poet-quote{color:#c5beae;border-left-color:#d4b375}
-footer{text-align:center;padding:28px 6vw;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#998e7e}
+body{margin:0;background:#0e131f;color:#efe9db;font-family:Georgia,"Times New Roman",serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 48px}
+.topbar{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#c9b486;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+.pill-sm{background:rgba(214,179,106,.1);border:1px solid rgba(214,179,106,.35);color:#e5c887;padding:5px 12px;border-radius:20px;font-size:11.5px;cursor:pointer}
+.hero-head{text-align:center;margin-bottom:18px}
+.eyebrow{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:#bfa87a;margin-bottom:6px}
+h1{font-weight:400;font-size:27px;color:#f7f2e7;margin:0 0 16px;letter-spacing:.02em}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}@media(max-width:600px){.tabs{grid-template-columns:1fr}}
+.tab{background:#151c2c;border:1px solid rgba(214,179,106,.3);color:#d8ceb8;padding:10px 12px;border-radius:24px;font-family:inherit;font-size:13px;cursor:pointer;transition:.2s}
+.tab.act{background:#e2bd6b;color:#141824;border-color:#e2bd6b;font-weight:bold}
+.card-frame{background:#131927;border:1px solid rgba(214,179,106,.32);border-radius:18px;padding:22px 18px}
+.page-head{text-align:center;margin-bottom:16px}
+.page-title{font-size:22px;font-weight:400;color:#f7f2e7;margin:6px 0 14px}
+.gold-btn{display:inline-flex;align-items:center;gap:8px;background:rgba(214,179,106,.14);border:1px solid rgba(214,179,106,.5);color:#ebd094;padding:8px 18px;border-radius:22px;font-family:inherit;font-size:13px;cursor:pointer;transition:.2s}
+.gold-btn:hover,.gold-btn.spk{background:#e2bd6b;color:#141824}
+.cols{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;margin-top:16px}@media(max-width:700px){.cols{grid-template-columns:1fr}}
+.pane{background:#0f1420;border:1px solid rgba(214,179,106,.22);border-radius:14px;padding:18px;font-size:16.5px;line-height:1.75;white-space:pre-line}
+.pane-note{background:#161d2e;border:1px solid rgba(214,179,106,.28);border-radius:14px;padding:18px;font-size:15.5px;line-height:1.7;color:#dfd7c5}
+.note-lbl{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#d6b36a;margin-bottom:10px}
+.hl{border-bottom:1px dashed #e2bd6b;color:#f3d899;cursor:pointer;padding:0 2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;justify-content:center}
+.chip{background:rgba(214,179,106,.1);border:1px solid rgba(214,179,106,.35);color:#e8cd91;padding:7px 14px;border-radius:20px;font-family:inherit;font-size:12.5px;cursor:pointer}
+.chip:hover{background:rgba(214,179,106,.25)}
+.nav-bar{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:14px;border-top:1px solid rgba(214,179,106,.18);font-size:13px;color:#bfa87a}
+.nav-btn{background:transparent;border:1px solid rgba(214,179,106,.35);color:#e5c887;padding:7px 16px;border-radius:20px;font-family:inherit;font-size:12.5px;cursor:pointer}
+.nav-btn:disabled{opacity:.3;cursor:default}
+.chat-log{display:flex;flex-direction:column;gap:12px;max-height:54vh;overflow-y:auto;padding-right:4px;margin-bottom:14px}
+.msg{background:#0f1420;border:1px solid rgba(214,179,106,.28);border-radius:14px;padding:14px 16px;font-size:15.5px;line-height:1.65}
+.msg.user{background:#1b2336;border-color:rgba(214,179,106,.45);margin-left:10%}
+.msg-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:13px;color:#e5c887;font-weight:bold}
+.say-mini{background:none;border:1px solid rgba(214,179,106,.35);color:#e5c887;border-radius:14px;padding:2px 9px;font-size:11px;cursor:pointer}
+.input-row{display:flex;gap:8px;align-items:center;background:#0f1420;border:1px solid rgba(214,179,106,.4);border-radius:26px;padding:6px 10px;margin-top:12px}
+.mic-btn{width:34px;height:34px;border-radius:50%;border:1px solid rgba(214,179,106,.45);background:rgba(214,179,106,.12);color:#e5c887;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px}
+.mic-btn.rec{background:#c94a4a;color:#fff;border-color:#c94a4a}
+.txt-in{flex:1;background:transparent;border:none;color:#efe9db;font-family:inherit;font-size:14.5px;outline:none;padding:6px}
+.send-btn{width:34px;height:34px;border-radius:50%;border:none;background:#e2bd6b;color:#141824;font-weight:bold;cursor:pointer;font-size:15px}
 </style>
 </head>
 <body>
-<div id="app"></div>
+<div class="wrap" id="app"></div>
 <script>
-var POEMS = [
+var PAGES = [
   {
-    title: "«Никогда ни о чём не жалейте вдогонку...»",
-    text: "Никогда ни о чём не жалейте вдогонку,\nЕсли то, что случилось, нельзя изменить.\nКак записку из прошлого, грусть свою скомкав,\nС этим прошлым порвите непрочную нить.\n\nНикогда не жалейте о том, что случилось.\nИль о том, что случиться не может уже.\nЛишь бы озеро вашей души не мутилось,\nДа надежды, как птицы, парили в душе.\n\nНе жалейте своей доброты и участья,\nЕсли даже за всё вам — усмешка в ответ.\nКто-то в гении выбился, кто-то в начальство...\nНе жалейте, что вам не досталось их бед.\n\nНикогда, никогда ни о чём не жалейте —\nПоздно начали вы или рано ушли.\nКто-то пусть гениально играет на флейте.\nНо ведь песни берет он из вашей души.\n\nНикогда, никогда ни о чём не жалейте —\nНи потерянных дней, ни сгоревшей любви.\nПусть другой гениально играет на флейте,\nНо ещё гениальнее слушали вы."
+    sub: "ПОСВЯЩЕНИЕ • ПОДАРОК МАМЕ",
+    title: "Светлой душе и доброму сердцу",
+    poem: "Никогда ни о чём не жалейте вдогонку,\nЕсли то, что случилось, нельзя изменить.\nКак записку из прошлого, грусть свою скомкав,\nС этим прошлым порвите непрочную нить.\n\nНикогда не жалейте о том, что случилось.\nИль о том, что случиться не может уже.\nЛишь бы озеро вашей души не мутилось,\nДа надежды, как птицы, парили в душе.\n\nНе жалейте своей доброты и участья,\nЕсли даже за всё вам — усмешка в ответ.\nКто-то в гении выбился, кто-то в начальство...\nНе жалейте, что вам не досталось их бед.\n\nНикогда, никогда ни о чём не жалейте —\nПоздно начали вы или рано ушли.\nКто-то пусть гениально играет на флейте.\nНо ведь песни берет он из вашей души.\n\nНикогда, никогда ни о чём не жалейте —\nНи потерянных дней, ни сгоревшей любви.\nПусть другой гениально играет на флейте,\nНо ещё гениальнее слушали вы.",
+    note: "Это главное стихотворение-напутствие Андрея Дементьева. Оно написано как тихий разговор с самым близким человеком: о том, что потраченная доброта никогда не пропадает зря, а умение глубоко чувствовать и слушать мир делает душу по-настоящему богатой и свободной от прошлых обид.",
+    phrases: [
+      { p: "Лишь бы озеро вашей души не мутилось", d: "Образ чистой, прозрачной воды как символа внутреннего мира, который не могут замутить ни чужая зависть, ни суета." },
+      { p: "Не жалейте своей доброты и участья", d: "Главная нравственная опора поэта: тепло, отданное людям, остаётся светом самого дарящего." },
+      { p: "Но ещё гениальнее слушали вы", d: "Редкое признание великого дара сопереживания: без чуткого сердца слушателя не существовала бы ни одна мелодия." }
+    ]
   },
   {
-    title: "«Всё начинается с любви...»",
-    text: "Всё начинается с любви...\nТвердят:\n«Вначале\nбыло\nслово...»\nА я провозглашаю снова:\nВсё начинается\nс любви!..\n\nВсё начинается с любви:\nИ озаренье,\nи работа,\nГлаза цветов,\nглаза ребёнка —\nВсё начинается с любви.\n\nВсё начинается с любви,\nМечта и страх,\nвино и порох.\nТрагедия,\nтоска\nи подвиг —\nВсё начинается с любви...\n\nВесна шепнёт тебе:\n«Живи...»\nИ ты от шёпота качнёшься.\nИ выпрямишься.\nИ начнёшься.\nВсё начинается с любви!"
+    sub: "ГЛАВА I • О ЛЮБВИ И ВЕСНЕ",
+    title: "Всё начинается с любви",
+    poem: "Всё начинается с любви...\nТвердят:\n«Вначале\nбыло\nслово...»\nА я провозглашаю снова:\nВсё начинается\nс любви!..\n\nВсё начинается с любви:\nИ озаренье,\nи работа,\nГлаза цветов,\nглаза ребёнка —\nВсё начинается с любви.\n\nВсё начинается с любви,\nМечта и страх,\nвино и порох.\nТрагедия,\nтоска\nи подвиг —\nВсё начинается с любви...\n\nВесна шепнёт тебе:\n«Живи...»\nИ ты от шёпота качнёшься.\nИ выпрямишься.\nИ начнёшься.\nВсё начинается с любви!",
+    note: "В этих строках любовь звучит не просто как чувство, а как первооснова всего живого — от взгляда ребёнка и раскрывающегося цветка до вдохновения художника и силы каждого нового утра.",
+    phrases: [
+      { p: "Глаза цветов, глаза ребёнка", d: "Поэтическое объединение чистоты природы и человеческой души в едином источнике света." },
+      { p: "Весна шепнёт тебе: «Живи...»", d: "Момент тихого внутреннего пробуждения, когда после любой зимы душа снова выпрямляется к свету." }
+    ]
   },
   {
-    title: "«Не смейте забывать учителей...»",
-    text: "Не смейте забывать учителей.\nОни о нас тревожатся и помнят.\nИ в тишине задумавшихся комнат\nЖдут наших возвращений и вестей.\n\nИм не хватает этих встреч нечастых.\nИ, сколько бы ни миновало лет,\nСлучается такое счастье —\nВдруг вспомнить:\n«Вот он, мой любимый след...»\n\nНе смейте забывать учителей.\nПусть будет жизнь достойна их усилий.\nУчителями славится Россия.\nУченики приносят славу ей."
+    sub: "ГЛАВА II • БЛАГОДАРНОСТЬ",
+    title: "Не смейте забывать учителей",
+    poem: "Не смейте забывать учителей.\nОни о нас тревожатся и помнят.\nИ в тишине задумавшихся комнат\nЖдут наших возвращений и вестей.\n\nИм не хватает этих встреч нечастых.\nИ, сколько бы ни миновало лет,\nСлучается такое счастье —\nВдруг вспомнить:\n«Вот он, мой любимый след...»\n\nНе смейте забывать учителей.\nПусть будет жизнь достойна их усилий.\nУчителями славится Россия.\nУченики приносят славу ей.",
+    note: "Стихотворение о невидимой нити благодарности, которая связывает поколения: о тех, кто вкладывает душу в учеников и близких, и о тепле долгой памяти.",
+    phrases: [
+      { p: "В тишине задумавшихся комнат", d: "Тонкий психологический портрет людей, умеющих ждать, помнить и радоваться каждой весточке." },
+      { p: "Вот он, мой любимый след...", d: "Главная награда наставника и родителя — видеть свет, который продолжается в судьбе другого человека." }
+    ]
   },
   {
-    title: "«Яблоки на снегу»",
-    text: "Яблоки на снегу —\nРозовые на белом.\nЧто же нам с ними делать,\nС яблоками на снегу?\n\nЯблоки на снегу\nВ розовой нежной коже.\nТы им ещё поможешь,\nЯ себе — не могу.\n\nЯблоки на снегу —\nГоречь твоих признаний,\nСлишком недолгой была\nНаша с тобой весна...\nЯблоки на снегу\nВ светлом моём дыханье —\nВсё, что осталось мне\nОт уходящего сна."
+    sub: "ГЛАВА III • ЗИМНЯЯ ЛИРИКА",
+    title: "Яблоки на снегу",
+    poem: "Яблоки на снегу —\nРозовые на белом.\nЧто же нам с ними делать,\nС яблоками на снегу?\n\nЯблоки на снегу\nВ розовой нежной коже.\nТы им ещё поможешь,\nЯ себе — не могу.\n\nЯблоки на снегу —\nГоречь твоих признаний,\nСлишком недолгой была\nНаша с тобой весна...\nЯблоки на снегу\nВ светлом моём дыханье —\nВсё, что осталось мне\nОт уходящего сна.",
+    note: "Хрупкий, живописный зимний образ, ставший классикой песенной лирики: яркие тёплые краски живого чувства посреди чистого зимнего снега.",
+    phrases: [
+      { p: "Розовые на белом", d: "Живописный контраст живого тепла и зимней тишины." },
+      { p: "В светлом моём дыханье", d: "Образ чистой памяти, которая согревает даже в морозный день." }
+    ]
   }
 ];
 
-var DIALOGUE = [
-  {
-    q: "Андрей Дмитриевич, как не ожесточиться, если на доброту люди иногда отвечают равнодушием или усмешкой?",
-    reply: "Самое главное в жизни — беречь чистоту собственного сердца. Чужая усмешка остаётся на совести того, кто её произнёс, а ваша доброта остаётся вашим светом. Не жалейте ни об одном тёплом слове, подаренном миру.",
-    quote: "Не жалейте своей доброты и участья,\nЕсли даже за всё вам — усмешка в ответ...\nЛишь бы озеро вашей души не мутилось,\nДа надежды, как птицы, парили в душе."
-  },
-  {
-    q: "Что помогает человеку в любом возрасте чувствовать, что жизнь продолжается и впереди ещё много света?",
-    reply: "Умение удивляться, любить и не оглядываться назад с сожалением. Пока в сердце жива благодарность за каждый прожитый день и способность слышать красоту вокруг — человек молод душой.",
-    quote: "Весна шепнёт тебе: Живи...\nИ ты от шёпота качнёшься.\nИ выпрямишься.\nИ начнёшься.\nВсё начинается с любви!"
-  },
-  {
-    q: "Какой главный новогодний наказ вы бы оставили маме и близким людям?",
-    reply: "Отпустить всё, что тревожило в уходящем году, словно старую записку, и войти в новый год с лёгким, светлым сердцем — веря в любовь, в детей и в тихое счастье каждого утра.",
-    quote: "Как записку из прошлого, грусть свою скомкав,\nС этим прошлым порвите непрочную нить.\nНикогда, никогда ни о чём не жалейте..."
-  }
+var DICT = [
+  { term: "Озеро души", mean: "Символ чистого, глубокого внутреннего мира человека, который не должен мутиться от обид и суеты." },
+  { term: "Скомканная записка прошлого", mean: "Метафора старых сожалений, которые нужно без страха отпустить, чтобы освободить место для нового света." },
+  { term: "Гениально слушать", mean: "Способность души откликаться на музыку, слово и чужую боль — высший дар человеческого сердца." },
+  { term: "Всё начинается с любви", mean: "Главная формула мироздания по Андрею Дементьеву: любовь как источник творчества, природы и жизни." },
+  { term: "Любимый след", mean: "Память о добре и знаниях, переданных учителем или близким человеком." }
 ];
 
-var TAB="POEMS",QIDX=0,NIGHT=false,FS=18,SPEAKING_ID="";
-function stopSpeech(){
-  if("speechSynthesis" in window){window.speechSynthesis.cancel();}
-  SPEAKING_ID="";
-}
-function speakText(txt,id){
-  if(!("speechSynthesis" in window)){alert("Озвучка не поддерживается этим браузером.");return;}
-  if(SPEAKING_ID===id){stopSpeech();render();return;}
-  stopSpeech();
-  var u=new SpeechSynthesisUtterance(txt);
-  u.lang="ru-RU";
-  u.rate=0.92;
-  u.pitch=0.9;
-  var voices=window.speechSynthesis.getVoices();
-  var maleRu=voices.find(function(v){return v.lang.indexOf("ru")===0 && /pavel|yuri|maxim|dmitry|male|муж/i.test(v.name);}) || voices.find(function(v){return v.lang.indexOf("ru")===0;});
-  if(maleRu)u.voice=maleRu;
-  u.onend=function(){SPEAKING_ID="";render();};
-  u.onerror=function(){SPEAKING_ID="";render();};
-  SPEAKING_ID=id;
-  render();
-  window.speechSynthesis.speak(u);
-}
-if("speechSynthesis" in window){window.speechSynthesis.onvoiceschanged=function(){};}
-
-function E(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.textContent=h;return e;}
-function render(){
-  document.body.className=NIGHT?"night":"";
-  var app=document.getElementById("app");app.textContent="";
-  var hd=E("header");
-  hd.appendChild(E("div","brand","Подарочное издание • Голос поэта"));
-  var ct=E("div","controls");
-  if(SPEAKING_ID){
-    var stp=E("button","btn-sm","⏹ Остановить");stp.onclick=function(){stopSpeech();render();};ct.appendChild(stp);
-  }
-  var b1=E("button","btn-sm","A−");b1.onclick=function(){if(FS>15){FS-=2;render();}};
-  var b2=E("button","btn-sm","A+");b2.onclick=function(){if(FS<24){FS+=2;render();}};
-  var b3=E("button","btn-sm",NIGHT?"Светлый фон":"Ночной режим");b3.onclick=function(){NIGHT=!NIGHT;render();};
-  ct.appendChild(b1);ct.appendChild(b2);ct.appendChild(b3);hd.appendChild(ct);app.appendChild(hd);
-
-  var mn=E("main");
-  var dd=E("div","dedication");
-  dd.appendChild(E("div","eyebrow","С любовью и нежностью — в Новый год"));
-  dd.appendChild(E("h1","","Андрей Дементьев"));
-  dd.appendChild(E("p","sub","«Лишь бы озеро вашей души не мутилось, да надежды, как птицы, парили в душе...»\nИзбранные стихотворения и живой разговор с поэтом — в подарок дорогой маме."));
-  mn.appendChild(dd);
-
-  var tb=E("div","tabs");
-var t1=E("button","tab"+(TAB==="POEMS"?" act":""),"Избранные стихи");t1.onclick=function(){stopSpeech();TAB="POEMS";render();};
-var t2=E("button","tab"+(TAB==="CHAT"?" act":""),"Беседа с поэтом");t2.onclick=function(){stopSpeech();TAB="CHAT";render();};
-tb.appendChild(t1);tb.appendChild(t2);mn.appendChild(tb);
-if(TAB==="POEMS"){
-POEMS.forEach(function(p,idx){
-var pid="p_"+idx;
-var pc=E("div","poem-card");
-var ph=E("div","poem-head");
-ph.appendChild(E("h2","poem-title",p.title));
-var vb=E("button","btn-voice"+(SPEAKING_ID===pid?" speaking":""),SPEAKING_ID===pid?"⏹ Остановить":"🔊 Слушать стих");
-vb.onclick=function(){speakText(p.title+". "+p.text,pid);};
-ph.appendChild(vb);
-pc.appendChild(ph);
-var pb=E("div","poem-body",p.text);pb.style.fontSize=FS+"px";
-pc.appendChild(pb);mn.appendChild(pc);
-});
-}else{
-var cb=E("div","chat-box");
-cb.appendChild(E("div","eyebrow","Нажмите на вопрос — поэт ответит вслух"));
-var ql=E("div","q-list");
-DIALOGUE.forEach(function(d,i){
-var qb=E("button","q-btn"+(QIDX===i?" act":""),d.q);
-qb.onclick=function(){
-QIDX=i;
-speakText(d.reply+" "+d.quote,"q_"+i);
-};
-ql.appendChild(qb);
-});
-cb.appendChild(ql);
-var cur=DIALOGUE[QIDX],qid="q_"+QIDX,aa=E("div","answer-area");
-var topA=E("div","poem-head");
-topA.appendChild(E("div","poet-name","Андрей Дементьев говорит:"));
-var vb2=E("button","btn-voice"+(SPEAKING_ID===qid?" speaking":""),SPEAKING_ID===qid?"⏹ Остановить":"🔊 Послушать ответ");
-vb2.onclick=function(){speakText(cur.reply+" "+cur.quote,qid);};
-topA.appendChild(vb2);
-aa.appendChild(topA);
-var rp=E("p","poet-reply",cur.reply);rp.style.fontSize=FS+"px";aa.appendChild(rp);
-aa.appendChild(E("div","poet-quote",cur.quote));
-cb.appendChild(aa);mn.appendChild(cb);
-}
-app.appendChild(mn);
-app.appendChild(E("footer","","Сделано с любовью для мамы • 2027"));
-}
-render();
-render();
-</script>
-</body>
-</html>
+var TAB=1, PIDX=0, SEL_PH=null, SPK=false, REC=false;
+var MSGS = [
