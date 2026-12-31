@@ -117,3 +117,84 @@ function toggleSound(){
 
 function stopVoice(){ if("speechSynthesis" in window) window.speechSynthesis.cancel(); SPK = false; }
 function speakRu(t){
+if(!("speechSynthesis" in window)) return;
+stopVoice();
+var clean = String(t||"").replace(/<[^>]+>/g,"").replace(/[*#_`~]/g,"").replace(/.../g," — ");
+var u = new SpeechSynthesisUtterance(clean);
+u.lang = "ru-RU"; u.rate = 0.88; u.pitch = 0.9;
+var vs = window.speechSynthesis.getVoices();
+var v = vs.find(function(x){ return x.lang.indexOf("ru")===0 && /pavel|yuri|maxim|dmitry|male|муж/i.test(x.name); }) || vs.find(function(x){ return x.lang.indexOf("ru")===0; });
+if(v) u.voice = v;
+u.onend = function(){ SPK = false; render(); };
+u.onerror = function(){ SPK = false; render(); };
+SPK = true; render();
+window.speechSynthesis.speak(u);
+}
+function micRu(){
+var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if(!SR){ alert("Голосовой ввод работает в Chrome или Safari."); return; }
+stopVoice();
+var p = new SR(); p.lang = "ru-RU"; REC = true; render();
+p.onresult = function(e){ REC = false; sendMsg(e.results[0][0].transcript); };
+p.onerror = function(){ REC = false; render(); };
+p.onend = function(){ REC = false; render(); };
+p.start();
+}
+function sendMsg(p){
+var inp = document.getElementById("finp");
+var q = p || (inp ? inp.value.trim() : "");
+if(!q) return;
+if(inp) inp.value = "";
+CHAT.push({ role: "user", text: q });
+var botIdx = CHAT.length;
+CHAT.push({ role: "bot", text: "Думаю над строками..." });
+render();
+fetch(AI_URL, {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({
+message: q,
+prompt: q,
+system: POET_ROLE,
+character: "Андрей Дементьев",
+lang: "ru"
+})
+})
+.then(function(r){ return r.text(); })
+.then(function(raw){
+var ans = "";
+try {
+var j = JSON.parse(raw);
+ans = j.reply || j.answer || j.text || j.response || (j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || "";
+} catch(e){ ans = raw; }
+if(!ans || ans.length < 3){
+ans = "Никогда ни о чём не жалейте вдогонку! Главное — чтобы озеро вашей души не мутилось, а любовь и надежда всегда согревали сердце.";
+}
+CHAT[botIdx].text = ans;
+render();
+speakRu(ans);
+})
+.catch(function(){
+var fallback = "От всей души желаю вам светлого, мирного года! Пусть озеро вашей души остаётся чистым, а любовь близких согревает каждый день.";
+CHAT[botIdx].text = fallback;
+render();
+speakRu(fallback);
+});
+}
+function E(t,c,h){ var e = document.createElement(t); if(c) e.className = c; if(h !== undefined) e.textContent = h; return e; }
+function render(){
+var app = document.getElementById("app"); app.textContent = "";
+var pnl = E("div","panel");
+var sb = E("button","pill"+(ZVUK?" on":""), ZVUK ? "✨ Звёзды и ветер: ВКЛ" : "✨ Звёзды и ветер");
+sb.onclick = toggleSound; pnl.appendChild(sb);
+pnl.appendChild(E("span","","Atelier de Marta • Живое чтение"));
+app.appendChild(pnl);
+app.appendChild(E("div","eyebrow","АНДРЕЙ ДЕМЕНТЬЕВ • ПОДАРОК МАМЕ"));
+app.appendChild(E("h1","","Стихи и живая беседа с поэтом"));
+var tbs = E("div","tabs");
+["1. Книга и разбор","2. Салон (Диалог)","3. Золотой словарь"].forEach(function(nm,i){
+var b = E("button","tab"+(TAB===i?" act":""),nm);
+b.onclick = function(){ stopVoice(); TAB = i; render(); };
+tbs.appendChild(b);
+});
+app.appendChild(tbs);
