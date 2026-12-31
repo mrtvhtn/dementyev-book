@@ -198,3 +198,73 @@ b.onclick = function(){ stopVoice(); TAB = i; render(); };
 tbs.appendChild(b);
 });
 app.appendChild(tbs);
+var box = E("div","box");
+if(TAB === 0){
+var pg = PAGES[CH];
+box.appendChild(E("div","eyebrow",pg.sub));
+box.appendChild(E("h2","ptitle",pg.title));
+var c0 = E("div","center");
+var vb = E("button","pill"+(SPK?" on":""), SPK ? "⏹ Остановить чтение" : "🔊 Слушать стихотворение");
+vb.onclick = function(){ if(SPK){ stopVoice(); render(); } else speakRu(pg.title + ". " + pg.poem); };
+c0.appendChild(vb); box.appendChild(c0);
+var dl = E("div","dual");
+dl.appendChild(E("div","col-l",pg.poem));
+dl.appendChild(E("div","col-r",NOTE_TXT || pg.note));
+box.appendChild(dl);
+var ch = E("div","chips");
+pg.chips.forEach(function(it){
+var b = E("button","chip","✨ " + it.k);
+b.onclick = function(){ NOTE_TXT = it.v; render(); speakRu(it.v); };
+ch.appendChild(b);
+});
+box.appendChild(ch);
+var nv = E("div","nav");
+var b1 = E("button","pill","← Назад"); b1.disabled = CH === 0;
+b1.onclick = function(){ stopVoice(); CH--; NOTE_TXT = ""; render(); };
+var b2 = E("button","pill","Вперёд →"); b2.disabled = CH === PAGES.length - 1;
+b2.onclick = function(){ stopVoice(); CH++; NOTE_TXT = ""; render(); };
+nv.appendChild(b1); nv.appendChild(E("span","","Страница " + (CH+1) + " из " + PAGES.length)); nv.appendChild(b2);
+box.appendChild(nv);
+} else if(TAB === 1){
+box.appendChild(E("div","eyebrow","САЛОН ПОЭЗИИ • БЕСЕДА С АНДРЕЕМ ДЕМЕНТЬЕВЫМ"));
+var cl = E("div","chat");
+CHAT.forEach(function(m){
+if(m.role === "user"){
+var u = E("div","msg-u"); u.appendChild(E("span","",m.text)); cl.appendChild(u);
+} else {
+var b = E("div","msg-b");
+var mh = E("div","mhead");
+mh.appendChild(E("span","","Андрей Дементьев"));
+var mini = E("button","pill","🔊"); mini.style.padding = "2px 9px";
+mini.onclick = function(){ speakRu(m.text); };
+mh.appendChild(mini); b.appendChild(mh);
+b.appendChild(E("div","",m.text)); cl.appendChild(b);
+}
+});
+box.appendChild(cl);
+var qc = E("div","chips");
+["Поздравьте маму с Новым годом!","Как сохранить озеро души чистым?","Почему всё начинается с любви?","Поговорите со мной о жизни"].forEach(function(qt){
+var c = E("button","chip",qt); c.onclick = function(){ sendMsg(qt); }; qc.appendChild(c);
+});
+box.appendChild(qc);
+var ir = E("div","inrow");
+var mc = E("button","mic"+(REC?" rec":""),"🎙"); mc.onclick = micRu;
+var ip = document.createElement("input"); ip.id = "finp"; ip.className = "inp"; ip.placeholder = "Напиши или скажи по-русски...";
+ip.onkeydown = function(e){ if(e.key === "Enter") sendMsg(); };
+var sn = E("button","snd","➤"); sn.onclick = function(){ sendMsg(); };
+ir.appendChild(mc); ir.appendChild(ip); ir.appendChild(sn);
+box.appendChild(ir);
+} else {
+box.appendChild(E("div","eyebrow","ЗОЛОТОЙ СЛОВАРЬ ОБРАЗОВ ПОЭТА"));
+DICT.forEach(function(d){
+var b = E("div","msg-b"); b.style.marginBottom = "10px";
+var mh = E("div","mhead"); mh.appendChild(E("span","",d.w));
+var sp = E("button","pill","🔊"); sp.style.padding = "2px 9px";
+sp.onclick = function(){ speakRu(d.w + ". " + d.d); };
+mh.appendChild(sp); b.appendChild(mh);
+b.appendChild(E("div","",d.d)); box.appendChild(b);
+});
+}
+app.appendChild(box);
+}
+render();
